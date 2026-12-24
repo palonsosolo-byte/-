@@ -40,7 +40,7 @@ export function AboutView({ state, onNavigate }: AboutViewProps) {
     {
       icon: HardDrive,
       title: 'Локальная приватность',
-      desc: 'Ваши данные хранятся на устройстве (localStorage и IndexedDB) без обязательной регистрации.',
+      desc: 'Ваши данные хранятся на устройстве в отдельном локальном профиле. Синхронизация между устройствами не выполняется.',
     },
     {
       icon: Heart,

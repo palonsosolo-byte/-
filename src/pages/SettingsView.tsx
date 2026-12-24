@@ -4,10 +4,12 @@ import {
   Clock,
   Download,
   Info,
+  LogOut,
   Moon,
   RotateCcw,
   Sun,
   Upload,
+  UserRound,
   Vibrate,
 } from 'lucide-react';
 import { AppState } from '../types/knitpet';
@@ -15,6 +17,8 @@ import { PWAInstallButton } from '../components/PWAInstallButton';
 
 interface SettingsViewProps {
   state: AppState;
+  profileName: string;
+  onLogoutProfile: () => void;
   onToggleTheme: () => void;
   onToggleHaptics: () => void;
   onRequestNotifications: () => void;
@@ -68,6 +72,8 @@ function M3Switch({
  */
 export function SettingsView({
   state,
+  profileName,
+  onLogoutProfile,
   onToggleTheme,
   onToggleHaptics,
   onRequestNotifications,
@@ -108,6 +114,28 @@ export function SettingsView({
           Все изменения сохраняются мгновенно и действуют на Android и в браузере.
         </p>
       </header>
+
+      {/* Профиль */}
+      <section className="rounded-[24px] bg-md-container-low border border-md-outline-variant/60 p-5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <span className="w-11 h-11 rounded-full bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+            <UserRound className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs text-ink-muted">Активный профиль</p>
+            <p className="mt-0.5 truncate text-base font-semibold text-ink">{profileName}</p>
+            <p className="text-xs text-ink-muted">Данные сохраняются отдельно на этом устройстве</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onLogoutProfile}
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-md-container-high text-ink text-sm font-semibold hover:bg-md-container-highest cursor-pointer shrink-0"
+        >
+          <LogOut className="w-4 h-4" />
+          Выйти
+        </button>
+      </section>
 
       {/* Внешний вид и отклик */}
       <section className="rounded-[24px] bg-md-container-low border border-md-outline-variant/60 divide-y divide-md-outline-variant/50 overflow-hidden">
@@ -241,7 +269,7 @@ export function SettingsView({
             className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full text-rust text-sm font-medium hover:bg-rust/10 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-            Сбросить данные
+            Сбросить профиль
           </button>
         </div>
       </section>
@@ -275,10 +303,10 @@ export function SettingsView({
             className="w-full max-w-sm rounded-[28px] bg-surface border border-md-outline-variant p-6 shadow-xl"
           >
             <h3 className="font-display text-xl font-semibold text-ink">
-              Сбросить все данные?
+              Сбросить профиль?
             </h3>
             <p className="mt-2 text-sm text-ink-muted leading-relaxed">
-              Будут удалены локальные проекты, записи о пряже и статистика. Приложение вернётся к начальному состоянию. Рекомендуем сначала сделать экспорт JSON.
+              Будут удалены проекты, склад пряжи, схемы, фото, PDF, статистика, настройки и данные питомца. Рекомендуем сначала сделать экспорт JSON. Это действие нельзя отменить.
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button
@@ -296,7 +324,7 @@ export function SettingsView({
                 }}
                 className="min-h-[42px] px-5 rounded-full bg-rust text-white text-sm font-semibold hover:opacity-90 cursor-pointer"
               >
-                Сбросить
+                Сбросить профиль
               </button>
             </div>
           </div>

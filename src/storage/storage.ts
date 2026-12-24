@@ -10,6 +10,30 @@ import {
 
 export const STORAGE_KEY = 'knitpet_state_v1';
 
+export function getProfileStateKey(profileId: string): string {
+  return `knitpet_state_profile_v1:${profileId}`;
+}
+
+export function loadProfileState(profileId: string): AppState {
+  try {
+    const raw = localStorage.getItem(getProfileStateKey(profileId));
+    if (!raw) return createResetState();
+    const parsed = JSON.parse(raw) as Partial<AppState>;
+    if (!parsed || !Array.isArray(parsed.projects)) return createResetState();
+    return { ...createResetState(), ...parsed };
+  } catch {
+    return createResetState();
+  }
+}
+
+export function saveProfileState(profileId: string, state: AppState): void {
+  try {
+    localStorage.setItem(getProfileStateKey(profileId), JSON.stringify(state));
+  } catch {
+    // Storage quota exceeded — ignore gracefully
+  }
+}
+
 export function formatDateKey(date: Date = new Date()): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -384,6 +408,61 @@ export function createInitialState(): AppState {
     pdfMetas: [],
     customCharts: [createSampleCustomChart(starterProjectId)],
     yarnStash: createSampleYarnStash(),
+    activePatternId: null,
+    hapticsEnabled: true,
+    notificationsEnabled: false,
+    theme: 'light',
+  };
+}
+
+export function createResetState(): AppState {
+  const today = formatDateKey();
+  return {
+    version: 2,
+    activeProjectId: null,
+    projects: [],
+    sessions: [],
+    pet: {
+      species: 'kitten',
+      name: 'Тёплая Лапка',
+      hasChosenStarter: false,
+      unlockedSpecies: ['kitten'],
+      unlockedAccessories: [],
+      equippedAccessories: [],
+      unlockedCostumes: ['none'],
+      equippedCostume: 'none',
+      unlockedFrames: ['classic'],
+      activeFrame: 'classic',
+      lastKnitAt: 0,
+    },
+    room: createDefaultRoomState(),
+    yarnGame: {
+      date: today,
+      bonusCoinsToday: 0,
+      bestScore: 0,
+    },
+    yarnCoins: 0,
+    totalRowsAllTime: 0,
+    totalSecondsAllTime: 0,
+    dailyRowsMap: {},
+    dailyMinutesMap: {},
+    rowsAwardedCoinRemainder: 0,
+    secondsAwardedCoinRemainder: 0,
+    timer: {
+      isRunning: false,
+      startedAt: null,
+      accumulatedMs: 0,
+      projectId: null,
+      sessionRowsStart: 0,
+      breakIntervalMin: 45,
+      nextBreakAtMs: 45 * 60 * 1000,
+      skippedBreaksStreak: 0,
+      turtleMode: false,
+    },
+    dailyChallenge: pickDailyChallenge(today),
+    pdfMetas: [],
+    customCharts: [],
+    yarnStash: [],
     activePatternId: null,
     hapticsEnabled: true,
     notificationsEnabled: false,

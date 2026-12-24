@@ -23,6 +23,7 @@ import { NavDestination, TopAppBar } from './components/navigation/TopAppBar';
 import { AboutView } from './pages/AboutView';
 import { HomeView } from './pages/HomeView';
 import { SettingsView } from './pages/SettingsView';
+import { ProfileAuthView } from './pages/ProfileAuthView';
 import {
   ACCESSORY_CATALOG,
   COSTUME_CATALOG,
@@ -33,12 +34,24 @@ import {
 import {
   createDefaultRoomState,
   createInitialState,
+  createResetState,
   exportStateAsJson,
   formatDateKey,
   loadState,
+  loadProfileState,
   parseImportedJson,
   saveState,
+  saveProfileState,
 } from './storage/storage';
+import { clearAllMedia } from './storage/idb';
+import {
+  getActiveProfile,
+  getProfileNames,
+  loginLocalProfile,
+  logoutLocalProfile,
+  registerLocalProfile,
+  LocalProfile,
+} from './storage/profiles';
 import {
   AppState,
   CounterKind,
@@ -83,7 +96,10 @@ const DESKTOP_NAV_ITEMS: NavDestination[] = [
  * темами Material Design 3, навигацией и печатными формами PDF.
  */
 export default function App() {
-  const [state, setState] = useState<AppState>(() => loadState());
+  const [activeProfile, setActiveProfile] = useState<LocalProfile | null>(() => getActiveProfile());
+  const [state, setState] = useState<AppState>(() =>
+    activeProfile ? loadProfileState(activeProfile.id) : loadState()
+  );
   const [activeTab, setActiveTab] = useState<TabId>('home');
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [toast, setToast] = useState<string | null>(null);
@@ -107,8 +123,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    saveState(state);
-  }, [state]);
+    if (activeProfile) {
+      saveProfileState(activeProfile.id, state);
+    } else {
+      saveState(state);
+    }
+  }, [activeProfile, state]);
 
   // Apply light/dark theme class on <html> and sync browser theme-color meta
   useEffect(() => {
@@ -931,11 +951,40 @@ export default function App() {
     showNotice(perm === 'granted' ? 'Уведомления включены' : 'Уведомления не разрешены');
   };
 
+  const handleRegisterProfile = async (name: string, password: string) => {
+    const profile = await registerLocalProfile(name, password);
+    const initialProfileState = createResetState();
+    saveProfileState(profile.id, initialProfileState);
+    setState(initialProfileState);
+    setActiveProfile(profile);
+    setActiveTab('home');
+    showNotice(`Профиль «${profile.name}» создан`);
+  };
+
+  const handleLoginProfile = async (name: string, password: string) => {
+    const profile = await loginLocalProfile(name, password);
+    setState(loadProfileState(profile.id));
+    setActiveProfile(profile);
+    setActiveTab('home');
+    showNotice(`Вход выполнен: ${profile.name}`);
+  };
+
+  const handleLogoutProfile = () => {
+    logoutLocalProfile();
+    setActiveProfile(null);
+    setState(createResetState());
+    setActiveTab('home');
+    showNotice('Вы вышли из профиля');
+  };
+
   /** Сбрасывает все локальные данные к начальному состоянию приложения. */
   const handleResetAllData = useCallback(() => {
-    setState(createInitialState());
+    setState(createResetState());
     setActiveTab('home');
-    showNotice('Все данные сброшены к начальному состоянию');
+    void clearAllMedia().then(
+      () => showNotice('Профиль и все локальные данные сброшены'),
+      () => showNotice('Профиль сброшен, но не удалось очистить вложения')
+    );
   }, [showNotice]);
 
   const handleToggleTheme = () => {
@@ -946,6 +995,16 @@ export default function App() {
   };
 
   const isDark = state.theme === 'dark';
+
+  if (!activeProfile) {
+    return (
+      <ProfileAuthView
+        profileNames={getProfileNames()}
+        onRegister={handleRegisterProfile}
+        onLogin={handleLoginProfile}
+      />
+    );
+  }
 
   return (
     <>
@@ -1108,6 +1167,8 @@ export default function App() {
         {activeTab === 'settings' && (
           <SettingsView
             state={state}
+            profileName={activeProfile.name}
+            onLogoutProfile={handleLogoutProfile}
             onToggleTheme={handleToggleTheme}
             onToggleHaptics={() =>
               setState((prev) => ({ ...prev, hapticsEnabled: !prev.hapticsEnabled }))

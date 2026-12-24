@@ -69,6 +69,24 @@ export const saveAnnotation = (key: string, dataUrl: string) => putItem(STORE_AN
 export const getAnnotation = (key: string) => getItem<string>(STORE_ANNOTATIONS, key);
 export const deleteAnnotation = (key: string) => deleteItem(STORE_ANNOTATIONS, key);
 
+export async function clearAllMedia(): Promise<void> {
+  if (typeof indexedDB === 'undefined') return;
+
+  const db = await openDB();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(
+      [STORE_PHOTOS, STORE_PDFS, STORE_ANNOTATIONS],
+      'readwrite'
+    );
+    tx.objectStore(STORE_PHOTOS).clear();
+    tx.objectStore(STORE_PDFS).clear();
+    tx.objectStore(STORE_ANNOTATIONS).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
+}
+
 export function compressImageFile(file: File, maxDimension = 1280, quality = 0.82): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
