@@ -1,4 +1,13 @@
-export type TabId = 'counter' | 'pet' | 'projects' | 'patterns' | 'stats';
+/** Идентификаторы основных экранов приложения KnitPet. */
+export type TabId =
+  | 'home'
+  | 'counter'
+  | 'pet'
+  | 'projects'
+  | 'patterns'
+  | 'stats'
+  | 'settings'
+  | 'about';
 
 export type PetSpecies = 'kitten' | 'owl' | 'dragon' | 'bunny' | 'hippo' | 'mouse' | 'ninja_cat';
 

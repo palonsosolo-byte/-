@@ -20,7 +20,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
         }`}
       >
         <Download className="w-4 h-4" />
-        Установить KnitPet
+        Установить YarnMate
       </button>
     );
   }
@@ -60,7 +60,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
                 <li>
                   Выберите пункт <strong className="text-ink">«На экран Домой»</strong>.
                 </li>
-                <li>Подтвердите — KnitPet будет работать офлайн как обычное приложение.</li>
+                <li>Подтвердите — YarnMate будет работать офлайн как обычное приложение.</li>
               </ol>
               <button
                 type="button"
@@ -86,7 +86,7 @@ export function OfflineIndicator() {
   return (
     <div
       role="status"
-      className="fixed bottom-20 md:bottom-5 left-4 z-40 inline-flex items-center gap-2 rounded-lg border border-amber/30 bg-amber-soft px-3 py-2 text-xs font-medium text-amber-ink shadow-sm"
+      className="fixed bottom-24 lg:bottom-5 left-4 z-40 inline-flex items-center gap-2 rounded-full border border-amber/30 bg-amber-soft px-4 py-2 text-xs font-medium text-amber-ink shadow-sm"
     >
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       <span>Офлайн-режим — все счётчики и проекты сохраняются на устройстве</span>

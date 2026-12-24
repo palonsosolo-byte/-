@@ -125,7 +125,7 @@ export async function exportProjectPng(project: Project, state: AppState): Promi
     ctx.fillText(PROJECT_TYPES[project.type].label, 480, 355);
     ctx.fillStyle = '#5B6460';
     ctx.font = '400 22px system-ui, sans-serif';
-    ctx.fillText('KnitPet · Паспорт изделия', 480, 398);
+    ctx.fillText('YarnMate · Паспорт изделия', 480, 398);
   }
   ctx.restore();
 
@@ -212,7 +212,7 @@ export async function exportProjectPng(project: Project, state: AppState): Promi
   ctx.fillText(project.finishedDate ?? project.startDate, 874, 1126);
 
   const safeName = project.name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '') || 'project';
-  triggerDownload(canvas.toDataURL('image/png'), `knitpet-${safeName}.png`);
+  triggerDownload(canvas.toDataURL('image/png'), `yarnmate-${safeName}.png`);
 }
 
 export function exportStashPng(stash: YarnStashItem[]): void {
@@ -249,7 +249,7 @@ export function exportStashPng(stash: YarnStashItem[]): void {
   ctx.fillStyle = '#1E2522';
   ctx.font = '600 42px Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText('Склад пряжи · KnitPet', 76, 108);
+  ctx.fillText('Склад пряжи · YarnMate', 76, 108);
 
   ctx.fillStyle = '#5B6460';
   ctx.font = '500 22px system-ui, sans-serif';
@@ -332,5 +332,5 @@ export function exportStashPng(stash: YarnStashItem[]): void {
     ctx.fillText(`Показаны первые 40 из ${stash.length} позиций (полный список — в PDF)`, 1004, canvas.height - 54);
   }
 
-  triggerDownload(canvas.toDataURL('image/png'), `knitpet-yarn-stash-${formatDateKey()}.png`);
+  triggerDownload(canvas.toDataURL('image/png'), `yarnmate-yarn-stash-${formatDateKey()}.png`);
 }

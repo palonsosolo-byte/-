@@ -6,9 +6,9 @@ import {
   FolderKanban,
   Hash,
   Heart,
-  Moon,
-  Plus,
-  Sun,
+  Home,
+  Info,
+  Settings,
 } from 'lucide-react';
 import { CounterView } from './components/CounterView';
 import { PatternsView } from './components/PatternsView';
@@ -18,6 +18,11 @@ import { PrintSheet, PrintTarget } from './components/PrintSheet';
 import { ProjectsView } from './components/ProjectsView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { StatsView } from './components/StatsView';
+import { BottomNavBar } from './components/navigation/BottomNavBar';
+import { NavDestination, TopAppBar } from './components/navigation/TopAppBar';
+import { AboutView } from './pages/AboutView';
+import { HomeView } from './pages/HomeView';
+import { SettingsView } from './pages/SettingsView';
 import {
   ACCESSORY_CATALOG,
   COSTUME_CATALOG,
@@ -27,6 +32,7 @@ import {
 } from './data/catalog';
 import {
   createDefaultRoomState,
+  createInitialState,
   exportStateAsJson,
   formatDateKey,
   loadState,
@@ -50,17 +56,35 @@ import {
   YarnStashItem,
 } from './types/knitpet';
 
-const NAV_ITEMS: { id: TabId; label: string; shortLabel: string; icon: typeof Hash }[] = [
+/** Пункты нижней панели навигации Material Design 3 (максимум 5 по гайдлайну). */
+const BOTTOM_NAV_ITEMS: NavDestination[] = [
+  { id: 'home', label: 'Главная', shortLabel: 'Главная', icon: Home },
   { id: 'counter', label: 'Счётчик', shortLabel: 'Счётчик', icon: Hash },
-  { id: 'pet', label: 'Питомец', shortLabel: 'Питомец', icon: Heart },
   { id: 'projects', label: 'Проекты', shortLabel: 'Проекты', icon: FolderKanban },
-  { id: 'patterns', label: 'Схемы', shortLabel: 'Схемы', icon: BookOpen },
-  { id: 'stats', label: 'Статистика', shortLabel: 'Итоги', icon: BarChart3 },
+  { id: 'pet', label: 'Питомец', shortLabel: 'Питомец', icon: Heart },
+  { id: 'settings', label: 'Настройки', shortLabel: 'Настройки', icon: Settings },
 ];
 
+/** Пункты верхней навигации для планшетов и настольных браузеров. */
+const DESKTOP_NAV_ITEMS: NavDestination[] = [
+  { id: 'home', label: 'Главная', shortLabel: 'Главная', icon: Home },
+  { id: 'counter', label: 'Счётчик', shortLabel: 'Счётчик', icon: Hash },
+  { id: 'projects', label: 'Проекты', shortLabel: 'Проекты', icon: FolderKanban },
+  { id: 'patterns', label: 'Схемы', shortLabel: 'Схемы', icon: BookOpen },
+  { id: 'pet', label: 'Питомец', shortLabel: 'Питомец', icon: Heart },
+  { id: 'stats', label: 'Статистика', shortLabel: 'Итоги', icon: BarChart3 },
+  { id: 'settings', label: 'Настройки', shortLabel: 'Настройки', icon: Settings },
+  { id: 'about', label: 'О приложении', shortLabel: 'Инфо', icon: Info },
+];
+
+/**
+ * Корневой компонент YarnMate.
+ * Управляет единым состоянием приложения, локальным сохранением, таймером,
+ * темами Material Design 3, навигацией и печатными формами PDF.
+ */
 export default function App() {
   const [state, setState] = useState<AppState>(() => loadState());
-  const [activeTab, setActiveTab] = useState<TabId>('counter');
+  const [activeTab, setActiveTab] = useState<TabId>('home');
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [toast, setToast] = useState<string | null>(null);
   const [showBreakModal, setShowBreakModal] = useState(false);
@@ -152,7 +176,7 @@ export default function App() {
       setShowBreakModal(true);
       vibrate([80, 60, 80]);
       sendBrowserNotification(
-        'Пора размяться · KnitPet',
+        'Пора размяться · YarnMate',
         'Встань и разомнись на 5 минут, твой питомец тоже потягивается.'
       );
     }
@@ -281,7 +305,7 @@ export default function App() {
       if (shouldVibeReminder) {
         vibrate([70, 50, 70]);
         if (noticeToShow) {
-          sendBrowserNotification('KnitPet', noticeToShow);
+          sendBrowserNotification('YarnMate', noticeToShow);
           showNotice(noticeToShow);
         }
       } else {
@@ -907,6 +931,13 @@ export default function App() {
     showNotice(perm === 'granted' ? 'Уведомления включены' : 'Уведомления не разрешены');
   };
 
+  /** Сбрасывает все локальные данные к начальному состоянию приложения. */
+  const handleResetAllData = useCallback(() => {
+    setState(createInitialState());
+    setActiveTab('home');
+    showNotice('Все данные сброшены к начальному состоянию');
+  }, [showNotice]);
+
   const handleToggleTheme = () => {
     setState((prev) => ({
       ...prev,
@@ -918,77 +949,21 @@ export default function App() {
 
   return (
     <>
-      <div className="kp-no-print min-h-screen bg-canvas text-ink flex flex-col transition-colors duration-200">
-      {/* Desktop Top Bar Contract: strictly 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-30 h-14 md:h-16 bg-canvas/92 backdrop-blur-md border-b border-hairline">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
-          <button
-            type="button"
-            onClick={() => setActiveTab('counter')}
-            className="font-display text-xl font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            KnitPet
-          </button>
+      <div className="kp-no-print min-h-screen bg-md-surface text-ink flex flex-col transition-colors duration-200">
+        <TopAppBar
+          activeTab={activeTab}
+          desktopItems={DESKTOP_NAV_ITEMS}
+          isDark={isDark}
+          onSelectTab={setActiveTab}
+          onCreateProject={() => {
+            setActiveTab('projects');
+            setCreateProjectSignal((s) => s + 1);
+          }}
+          onToggleTheme={handleToggleTheme}
+        />
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-ink-muted">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`py-1 whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
-                    isActive
-                      ? 'text-ink border-sage'
-                      : 'border-transparent hover:text-ink hover:border-hairline'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('projects');
-                setCreateProjectSignal((s) => s + 1);
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sage text-white text-xs sm:text-sm font-medium hover:bg-sage-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              Проект
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-24 md:py-6">
-        {/* Quiet workspace bar below header for effortless evening theme switching */}
-        <div className="mb-4 flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={handleToggleTheme}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairline bg-surface text-xs font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {isDark ? (
-              <>
-                <Sun className="w-3.5 h-3.5 text-amber" />
-                Светлая тема
-              </>
-            ) : (
-              <>
-                <Moon className="w-3.5 h-3.5" />
-                Вечерняя тема
-              </>
-            )}
-          </button>
-        </div>
-
-        {!state.pet.hasChosenStarter && activeTab === 'counter' && (
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-28 lg:py-7">
+        {!state.pet.hasChosenStarter && (activeTab === 'home' || activeTab === 'counter') && (
           <div className="mb-5 rounded-2xl border border-hairline bg-surface p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-0.5">
               <h2 className="font-display text-lg font-semibold text-ink">
@@ -1018,6 +993,20 @@ export default function App() {
               <PWAInstallButton compact />
             </div>
           </div>
+        )}
+
+        {activeTab === 'home' && (
+          <HomeView
+            state={state}
+            activeProject={activeProject}
+            onNavigate={setActiveTab}
+            onQuickAddRow={() => handleChangeCounter('rows', 1)}
+            onCreateProject={() => {
+              setActiveTab('projects');
+              setCreateProjectSignal((s) => s + 1);
+            }}
+            onClaimChallenge={handleClaimChallenge}
+          />
         )}
 
         {activeTab === 'counter' && (
@@ -1116,30 +1105,35 @@ export default function App() {
             onRequestNotifications={handleRequestNotifications}
           />
         )}
+        {activeTab === 'settings' && (
+          <SettingsView
+            state={state}
+            onToggleTheme={handleToggleTheme}
+            onToggleHaptics={() =>
+              setState((prev) => ({ ...prev, hapticsEnabled: !prev.hapticsEnabled }))
+            }
+            onRequestNotifications={handleRequestNotifications}
+            onSetBreakInterval={handleSetBreakInterval}
+            onExportJson={() => {
+              exportStateAsJson(state);
+              showNotice('JSON-копия сохранена');
+            }}
+            onImportJson={handleImportJson}
+            onResetAllData={handleResetAllData}
+            onOpenAbout={() => setActiveTab('about')}
+          />
+        )}
+
+        {activeTab === 'about' && (
+          <AboutView state={state} onNavigate={setActiveTab} />
+        )}
       </main>
 
-      <nav
-        aria-label="Основная навигация"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-surface/94 backdrop-blur-md border-t border-hairline grid grid-cols-5 items-center"
-      >
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveTab(item.id)}
-              className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
-                isActive ? 'text-sage' : 'text-ink-muted'
-              }`}
-            >
-              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.4 : 1.9} />
-              <span className="text-[10px] font-medium tracking-tight">{item.shortLabel}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <BottomNavBar
+        activeTab={activeTab}
+        items={BOTTOM_NAV_ITEMS}
+        onSelectTab={setActiveTab}
+      />
 
       {showBreakModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
@@ -1177,7 +1171,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-6 right-4 z-50 max-w-xs rounded-xl bg-ink text-canvas px-4 py-3 text-xs sm:text-sm font-medium shadow-lg"
+          className="fixed bottom-24 lg:bottom-6 right-4 z-50 max-w-xs rounded-2xl bg-ink text-canvas px-4 py-3 text-xs sm:text-sm font-medium shadow-lg"
         >
           {toast}
         </div>

@@ -475,7 +475,7 @@ export function exportStateAsJson(state: AppState): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `knitpet-backup-${formatDateKey()}.json`;
+  a.download = `yarnmate-backup-${formatDateKey()}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

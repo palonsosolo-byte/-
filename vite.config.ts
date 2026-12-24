@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'KnitPet — Трекер вязания с питомцем',
-          short_name: 'KnitPet',
+          name: 'YarnMate — Трекер вязания с питомцем',
+          short_name: 'YarnMate',
           description: 'Офлайн-приложение для вязания: три счётчика, питомец-компаньон без наказаний, проекты, калькулятор пряжи и PDF-схемы.',
           theme_color: '#2D6A56',
           background_color: '#F7F6F3',

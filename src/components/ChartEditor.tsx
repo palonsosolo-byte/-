@@ -348,7 +348,7 @@ export function ChartEditor({
     ctx.fillStyle = '#5B6460';
     ctx.font = '500 13px system-ui, sans-serif';
     ctx.fillText(
-      `${editingChart.width} п. × ${editingChart.height} р. · KnitPet`,
+      `${editingChart.width} п. × ${editingChart.height} р. · YarnMate`,
       padX,
       62
     );
@@ -425,7 +425,7 @@ export function ChartEditor({
     }
 
     const link = document.createElement('a');
-    link.download = `knitpet-chart-${editingChart.id}.png`;
+    link.download = `yarnmate-chart-${editingChart.id}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
     onNotify('Схема скачана в PNG');

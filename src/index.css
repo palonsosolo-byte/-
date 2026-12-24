@@ -20,6 +20,18 @@
   --color-amber-soft: var(--kp-amber-soft);
   --color-amber-ink: var(--kp-amber-ink);
   --color-rust: var(--kp-rust);
+
+  /* Material Design 3 tonal surface container tokens */
+  --color-md-surface: var(--md-surface);
+  --color-md-container-low: var(--md-container-low);
+  --color-md-container: var(--md-container);
+  --color-md-container-high: var(--md-container-high);
+  --color-md-container-highest: var(--md-container-highest);
+  --color-md-primary-container: var(--md-primary-container);
+  --color-md-on-primary-container: var(--md-on-primary-container);
+  --color-md-secondary-container: var(--md-secondary-container);
+  --color-md-on-secondary-container: var(--md-on-secondary-container);
+  --color-md-outline-variant: var(--md-outline-variant);
 }
 
 :root {
@@ -38,6 +50,18 @@
   --kp-amber-soft: #F7EFE2;
   --kp-amber-ink: #704A19;
   --kp-rust: #9E473D;
+
+  /* M3 Light Scheme (seed: #2D6A56) */
+  --md-surface: #F7F6F3;
+  --md-container-low: #F2F0EC;
+  --md-container: #ECEAE4;
+  --md-container-high: #E6E3DC;
+  --md-container-highest: #DFDCD4;
+  --md-primary-container: #CFE9DF;
+  --md-on-primary-container: #123D2F;
+  --md-secondary-container: #D7EAE2;
+  --md-on-secondary-container: #173F31;
+  --md-outline-variant: #D5D1C8;
 }
 
 .dark {
@@ -56,6 +80,18 @@
   --kp-amber-soft: #332718;
   --kp-amber-ink: #F1C98D;
   --kp-rust: #D4796F;
+
+  /* M3 Dark Scheme (seed: #48947A) */
+  --md-surface: #141917;
+  --md-container-low: #1A211E;
+  --md-container: #202825;
+  --md-container-high: #27312D;
+  --md-container-highest: #2F3B36;
+  --md-primary-container: #1E4A3B;
+  --md-on-primary-container: #CBEBDF;
+  --md-secondary-container: #234237;
+  --md-on-secondary-container: #CDE8DD;
+  --md-outline-variant: #34423C;
 }
 
 @layer base {

@@ -57,7 +57,7 @@ function ProjectPrintPassport({ project, state }: { project: Project; state: App
       <header className="flex items-start justify-between border-b-2 border-[#2D6A56] pb-4">
         <div>
           <p className="text-xs uppercase tracking-widest text-[#2D6A56] font-semibold">
-            KnitPet · Паспорт изделия
+            YarnMate · Паспорт изделия
           </p>
           <h1 className="mt-1 font-display text-3xl font-semibold text-[#1E2522]">
             {project.name}
@@ -224,7 +224,7 @@ function StashPrintCatalog({ state }: { state: AppState }) {
       <header className="flex items-start justify-between border-b-2 border-[#2D6A56] pb-3">
         <div>
           <p className="text-xs uppercase tracking-widest text-[#2D6A56] font-semibold">
-            KnitPet · Каталог пряжи
+            YarnMate · Каталог пряжи
           </p>
           <h1 className="mt-1 font-display text-3xl font-semibold text-[#1E2522]">
             Склад пряжи

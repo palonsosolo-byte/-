@@ -312,7 +312,7 @@ export function ProjectsView({
 
     ctx.fillStyle = '#5B6460';
     ctx.font = '500 22px system-ui, sans-serif';
-    ctx.fillText(`Связано вместе с ${state.pet.name} · KnitPet`, 86, 1068);
+    ctx.fillText(`Связано вместе с ${state.pet.name} · YarnMate`, 86, 1068);
 
     const petMeta = PET_CATALOG.find((p) => p.id === state.pet.species) ?? PET_CATALOG[0];
     const petImg = new Image();
@@ -334,7 +334,7 @@ export function ProjectsView({
     }
 
     const link = document.createElement('a');
-    link.download = `knitpet-${project.id}.png`;
+    link.download = `yarnmate-${project.id}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
     onNotify('Открытка со стены работ скачана');
