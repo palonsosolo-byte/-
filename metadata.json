@@ -1,0 +1,6 @@
+{
+  "name": "KnitPet — Трекер вязания с питомцем",
+  "description": "Офлайн-приложение для вязания: три счётчика (ряды, секции, повторы), питомец-компаньон без наказаний, проекты, калькулятор пряжи, PDF-схемы и стена работ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

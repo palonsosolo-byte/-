@@ -1,0 +1,599 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--kp-canvas);
+  --color-surface: var(--kp-surface);
+  --color-surface-muted: var(--kp-surface-muted);
+  --color-surface-alt: var(--kp-surface-alt);
+  --color-ink: var(--kp-ink);
+  --color-ink-muted: var(--kp-ink-muted);
+  --color-hairline: var(--kp-hairline);
+  --color-sage: var(--kp-sage);
+  --color-sage-hover: var(--kp-sage-hover);
+  --color-sage-soft: var(--kp-sage-soft);
+  --color-amber: var(--kp-amber);
+  --color-amber-soft: var(--kp-amber-soft);
+  --color-amber-ink: var(--kp-amber-ink);
+  --color-rust: var(--kp-rust);
+}
+
+:root {
+  color-scheme: light;
+  --kp-canvas: #F7F6F3;
+  --kp-surface: #FFFFFF;
+  --kp-surface-muted: #EFECE6;
+  --kp-surface-alt: #FAF9F6;
+  --kp-ink: #1E2522;
+  --kp-ink-muted: #5B6460;
+  --kp-hairline: #E3E0D8;
+  --kp-sage: #2D6A56;
+  --kp-sage-hover: #245645;
+  --kp-sage-soft: #E8F1ED;
+  --kp-amber: #B87A2D;
+  --kp-amber-soft: #F7EFE2;
+  --kp-amber-ink: #704A19;
+  --kp-rust: #9E473D;
+}
+
+.dark {
+  color-scheme: dark;
+  --kp-canvas: #141917;
+  --kp-surface: #1C2320;
+  --kp-surface-muted: #262F2B;
+  --kp-surface-alt: #212A26;
+  --kp-ink: #EEECE5;
+  --kp-ink-muted: #9BA5A0;
+  --kp-hairline: #2F3B36;
+  --kp-sage: #48947A;
+  --kp-sage-hover: #3B7F68;
+  --kp-sage-soft: #21372F;
+  --kp-amber: #D3984B;
+  --kp-amber-soft: #332718;
+  --kp-amber-ink: #F1C98D;
+  --kp-rust: #D4796F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--kp-canvas);
+    color: var(--kp-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--kp-canvas);
+    color: var(--kp-ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle paper weave texture for project fallbacks without photos */
+.knit-pattern-swatch {
+  background-color: var(--kp-surface-muted);
+  background-image:
+    radial-gradient(circle at 2px 2px, rgba(45, 106, 86, 0.16) 1.5px, transparent 0),
+    linear-gradient(135deg, rgba(45, 106, 86, 0.08) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(184, 122, 45, 0.09) 25%, transparent 25%);
+  background-size: 18px 18px, 36px 36px, 36px 36px;
+}
+
+.dark .knit-pattern-swatch {
+  background-image:
+    radial-gradient(circle at 2px 2px, rgba(72, 148, 122, 0.22) 1.5px, transparent 0),
+    linear-gradient(135deg, rgba(72, 148, 122, 0.1) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(211, 152, 75, 0.1) 25%, transparent 25%);
+}
+
+/* Gentle companion pet animations (compositor-only: transform & opacity) */
+@keyframes knit-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.2deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(0.6deg) scale(1.012, 0.99);
+  }
+  50% {
+    transform: translateY(-1px) rotate(1.3deg) scale(0.992, 1.01);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-0.4deg) scale(1.014, 0.988);
+  }
+}
+
+@keyframes knit-breathe-slow {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0px) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.022, 0.968) translateY(3px) rotate(-0.8deg);
+    opacity: 0.78;
+  }
+}
+
+/* Species-specific cozy idle animations */
+@keyframes pet-idle-kitten {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-2.5px) scale(1.012, 0.992) rotate(1deg);
+  }
+  75% {
+    transform: translateY(-1px) scale(0.995, 1.008) rotate(-0.8deg);
+  }
+}
+
+@keyframes pet-idle-owl {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1, 1);
+  }
+  28% {
+    transform: translateY(-2px) rotate(-2.2deg) scale(1, 1.01);
+  }
+  55% {
+    transform: translateY(-2px) rotate(2.2deg) scale(1, 1.01);
+  }
+  80% {
+    transform: translateY(0px) rotate(0deg) scale(1.008, 0.994);
+  }
+}
+
+@keyframes pet-idle-dragon {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.6deg) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg) scale(1.015, 0.992);
+  }
+}
+
+@keyframes pet-idle-bunny {
+  0%, 62%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  72% {
+    transform: translateY(-5px) scale(0.98, 1.025);
+  }
+  82% {
+    transform: translateY(0px) scale(1.025, 0.975);
+  }
+  90% {
+    transform: translateY(-2.5px) scale(0.99, 1.012);
+  }
+}
+
+@keyframes pet-idle-hippo {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.2deg) scale(1, 1);
+  }
+  50% {
+    transform: translateY(1.5px) rotate(1.2deg) scale(1.022, 0.978);
+  }
+}
+
+@keyframes pet-idle-mouse {
+  0%, 70%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1, 1);
+  }
+  76% {
+    transform: translateY(-2px) rotate(-1.8deg) scale(1.01, 0.99);
+  }
+  82% {
+    transform: translateY(-1px) rotate(1.8deg) scale(0.99, 1.01);
+  }
+  88% {
+    transform: translateY(-2px) rotate(-1deg) scale(1, 1);
+  }
+}
+
+@keyframes pet-idle-ninja {
+  0%, 58%, 100% {
+    transform: translate(0px, 0px) scale(1, 1) rotate(0deg);
+  }
+  65% {
+    transform: translate(-3px, -4px) scale(1.02, 0.98) rotate(-2.5deg);
+  }
+  72% {
+    transform: translate(4px, -2px) scale(0.98, 1.02) rotate(2deg);
+  }
+  80% {
+    transform: translate(0px, 1px) scale(1.03, 0.96) rotate(-0.8deg);
+  }
+  88% {
+    transform: translate(0px, -1px) scale(1, 1) rotate(0deg);
+  }
+}
+
+/* Happy tap / row-added reaction */
+@keyframes pet-joy-hop {
+  0% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+  18% {
+    transform: translateY(3px) scale(1.06, 0.93) rotate(-1deg);
+  }
+  42% {
+    transform: translateY(-12px) scale(0.94, 1.07) rotate(2deg);
+  }
+  65% {
+    transform: translateY(0px) scale(1.04, 0.96) rotate(-1.2deg);
+  }
+  82% {
+    transform: translateY(-4px) scale(0.99, 1.015) rotate(0.6deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+}
+
+/* Grounded shadow synced with movement */
+@keyframes pet-shadow-breathe {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scaleX(0.92);
+    opacity: 0.16;
+  }
+}
+
+@keyframes pet-shadow-knit {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.26;
+  }
+  25%, 75% {
+    transform: scaleX(0.86);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scaleX(0.96);
+    opacity: 0.22;
+  }
+}
+
+/* Floating zZ sleep letters */
+@keyframes pet-zzz-float {
+  0% {
+    transform: translate(0px, 6px) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(10px, -18px) scale(1.12) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+/* Floating sparkles / hearts on tap or active knitting */
+@keyframes pet-mote-rise {
+  0% {
+    transform: translate(0px, 4px) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--mote-dx, 8px), -34px) scale(1.05);
+    opacity: 0;
+  }
+}
+
+/* Gentle knitting needles wiggle when timer is active */
+@keyframes pet-needle-left {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(9deg) translateY(-1.5px);
+  }
+}
+
+@keyframes pet-needle-right {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-9deg) translateY(-1.5px);
+  }
+}
+
+/* Comical turtle shell sway */
+@keyframes pet-turtle-waddle {
+  0%, 100% {
+    transform: translateX(-2px) rotate(-1.6deg);
+  }
+  50% {
+    transform: translateX(2px) rotate(1.6deg);
+  }
+}
+
+@keyframes counter-pop {
+  0% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-knit-bob {
+  animation: knit-bob 1.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-knit-drowse {
+  animation: knit-breathe-slow 4.2s ease-in-out infinite;
+}
+
+.animate-pet-idle-kitten {
+  animation: pet-idle-kitten 4.6s ease-in-out infinite;
+}
+
+.animate-pet-idle-owl {
+  animation: pet-idle-owl 5.4s ease-in-out infinite;
+}
+
+.animate-pet-idle-dragon {
+  animation: pet-idle-dragon 4.2s ease-in-out infinite;
+}
+
+.animate-pet-idle-bunny {
+  animation: pet-idle-bunny 4.4s ease-in-out infinite;
+}
+
+.animate-pet-idle-hippo {
+  animation: pet-idle-hippo 5.8s ease-in-out infinite;
+}
+
+.animate-pet-idle-mouse {
+  animation: pet-idle-mouse 3.6s ease-in-out infinite;
+}
+
+.animate-pet-idle-ninja {
+  animation: pet-idle-ninja 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.animate-pet-turtle {
+  animation: pet-turtle-waddle 3.2s ease-in-out infinite;
+}
+
+.animate-pet-joy {
+  animation: pet-joy-hop 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pet-shadow-idle {
+  animation: pet-shadow-breathe 4.6s ease-in-out infinite;
+}
+
+.animate-pet-shadow-knit {
+  animation: pet-shadow-knit 1.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-pet-zzz {
+  animation: pet-zzz-float 2.8s ease-in-out infinite;
+}
+
+.animate-pet-mote {
+  animation: pet-mote-rise 950ms ease-out both;
+}
+
+.animate-pet-needle-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-needle-left 0.95s ease-in-out infinite;
+}
+
+.animate-pet-needle-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-needle-right 0.95s ease-in-out infinite;
+}
+
+.zzz-1 {
+  animation-delay: 0s;
+}
+.zzz-2 {
+  animation-delay: 0.9s;
+}
+.zzz-3 {
+  animation-delay: 1.8s;
+}
+
+@keyframes pet-mote-rise-left {
+  0% { transform: translate(0px, 4px) scale(0.5); opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { transform: translate(-14px, -36px) scale(1.08) rotate(-10deg); opacity: 0; }
+}
+
+@keyframes pet-mote-rise-center {
+  0% { transform: translate(0px, 6px) scale(0.55); opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { transform: translate(2px, -42px) scale(1.12) rotate(4deg); opacity: 0; }
+}
+
+@keyframes pet-mote-rise-right {
+  0% { transform: translate(0px, 4px) scale(0.5); opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { transform: translate(16px, -34px) scale(1.05) rotate(12deg); opacity: 0; }
+}
+
+.animate-pet-mote-left {
+  animation: pet-mote-rise-left 920ms ease-out both;
+}
+
+.animate-pet-mote-center {
+  animation: pet-mote-rise-center 1020ms 80ms ease-out both;
+}
+
+.animate-pet-mote-right {
+  animation: pet-mote-rise-right 960ms 140ms ease-out both;
+}
+
+.animate-pet-knit-sparkle-1 {
+  animation: pet-mote-rise-left 2.4s ease-in-out infinite;
+}
+
+.animate-pet-knit-sparkle-2 {
+  animation: pet-mote-rise-right 2.8s 1.1s ease-in-out infinite;
+}
+
+@keyframes yarn-squish {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.1, 0.88) translateY(2px); }
+  55% { transform: scale(0.94, 1.08) translateY(-3px); }
+  80% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes yarn-thread-tug {
+  0% { transform: scaleX(1) translateY(0px); }
+  35% { transform: scaleX(1.03) translateY(-2.5px); }
+  70% { transform: scaleX(0.99) translateY(1.5px); }
+  100% { transform: scaleX(1) translateY(0px); }
+}
+
+@keyframes yarn-blip-up {
+  0% { transform: translateY(4px) scale(0.8); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-20px) scale(1); opacity: 0; }
+}
+
+@keyframes yarn-needle-stitch {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg) translateY(-1.5px); }
+}
+
+.animate-yarn-squish {
+  animation: yarn-squish 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-yarn-thread-tug {
+  transform-origin: left center;
+  animation: yarn-thread-tug 460ms ease-out both;
+}
+
+.animate-yarn-blip {
+  animation: yarn-blip-up 820ms ease-out both;
+}
+
+.animate-yarn-needle-stitch {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: yarn-needle-stitch 420ms ease-in-out both;
+}
+
+.animate-counter-pop {
+  animation: counter-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-knit-bob,
+  .animate-knit-drowse,
+  .animate-pet-idle-kitten,
+  .animate-pet-idle-owl,
+  .animate-pet-idle-dragon,
+  .animate-pet-idle-bunny,
+  .animate-pet-idle-hippo,
+  .animate-pet-idle-mouse,
+  .animate-pet-idle-ninja,
+  .animate-pet-turtle,
+  .animate-pet-joy,
+  .animate-pet-shadow-idle,
+  .animate-pet-shadow-knit,
+  .animate-pet-zzz,
+  .animate-pet-mote,
+  .animate-pet-mote-left,
+  .animate-pet-mote-center,
+  .animate-pet-mote-right,
+  .animate-pet-knit-sparkle-1,
+  .animate-pet-knit-sparkle-2,
+  .animate-pet-needle-left,
+  .animate-pet-needle-right,
+  .animate-yarn-squish,
+  .animate-yarn-thread-tug,
+  .animate-yarn-blip,
+  .animate-yarn-needle-stitch,
+  .animate-counter-pop {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--kp-ink) 20%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--kp-ink) 35%, transparent);
+}
+
+/* Seamless blending for gouache illustrations on warm paper backing */
+.pet-art-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Clean A4 print styling for PDF export via browser print dialog */
+.kp-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1E2522 !important;
+  }
+
+  .kp-no-print {
+    display: none !important;
+  }
+
+  .kp-print-sheet {
+    display: block !important;
+    width: 100%;
+    background: #FFFFFF;
+    color: #1E2522;
+    font-family: var(--font-sans);
+  }
+}
