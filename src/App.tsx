@@ -182,7 +182,10 @@ export default function App() {
         Notification.permission === 'granted'
       ) {
         try {
-          new Notification(title, { body, icon: '/pwa-192x192.png' });
+          new Notification(title, {
+            body,
+            icon: `${import.meta.env.BASE_URL}pwa-192x192.png`,
+          });
         } catch {
           // Ignore in restricted contexts
         }

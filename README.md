@@ -71,6 +71,13 @@ npm run build
 npm run preview
 ```
 
+### Публикация на GitHub Pages
+
+Workflow `.github/workflows/pages.yml` автоматически проверяет и публикует приложение
+при каждом push в `main`. Для первого запуска в настройках репозитория откройте
+**Settings → Pages** и выберите **GitHub Actions** в разделе Build and deployment.
+Адрес проекта: `https://palonsosolo-byte.github.io/-/`.
+
 Данные приложения и локальные профили сохраняются отдельно в `localStorage` и `IndexedDB`
 этого браузера. Регистрация работает офлайн на одном устройстве; синхронизация между
 устройствами и серверная аутентификация не предусмотрены.

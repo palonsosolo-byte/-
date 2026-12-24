@@ -11,6 +11,9 @@ import {
   YarnWeight,
 } from '../types/knitpet';
 
+const petImage = (fileName: string) =>
+  `${import.meta.env.BASE_URL}src/assets/images/${fileName}`;
+
 export interface PetCatalogItem {
   id: PetSpecies;
   name: string;
@@ -28,7 +31,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Классический уютный компаньон — любит ровную лицевую гладь и тёплые клубки.',
     starter: true,
     cost: 0,
-    image: '/src/assets/images/mochi_kitten_1798108969014.jpg',
+    image: petImage('mochi_kitten_1798108969014.jpg'),
     accentHex: '#C57B4A',
   },
   {
@@ -37,7 +40,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Внимательный хранитель схем — идеально подходит для вечернего вязания.',
     starter: true,
     cost: 0,
-    image: '/src/assets/images/chibi_owl_1798109313811.jpg',
+    image: petImage('chibi_owl_1798109313811.jpg'),
     accentHex: '#B87A2D',
   },
   {
@@ -46,7 +49,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Терпеливый мечтатель — с удовольствием вяжет длинные шарфы и сложные косы.',
     starter: true,
     cost: 0,
-    image: '/src/assets/images/chibi_dragon_1798109314060.jpg',
+    image: petImage('chibi_dragon_1798109314060.jpg'),
     accentHex: '#2D6A56',
   },
   {
@@ -55,7 +58,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Мягкий и неспешный — обожает мохер, пледы и пушистые шапки.',
     starter: false,
     cost: 25,
-    image: '/src/assets/images/chibi_bunny_1798109315514.jpg',
+    image: petImage('chibi_bunny_1798109315514.jpg'),
     accentHex: '#8C7A6B',
   },
   {
@@ -64,7 +67,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Добродушный уютный толстячок — обожает крупную вязку и объёмные свитера.',
     starter: false,
     cost: 40,
-    image: '/src/assets/images/chibi_hippo_1798109316781.jpg',
+    image: petImage('chibi_hippo_1798109316781.jpg'),
     accentHex: '#6E7FBF',
   },
   {
@@ -73,7 +76,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Мастер мелких петель — помогает с носками, варежками и тонкими узорами.',
     starter: false,
     cost: 60,
-    image: '/src/assets/images/chibi_mouse_1798109316109.jpg',
+    image: petImage('chibi_mouse_1798109316109.jpg'),
     accentHex: '#7D634C',
   },
   {
@@ -82,7 +85,7 @@ export const PET_CATALOG: PetCatalogItem[] = [
     description: 'Решительный мастер спиц — ловит каждую убежавшую петлю быстрее тени.',
     starter: false,
     cost: 0,
-    image: '/src/assets/images/ninja_cat_1798109103951.jpg',
+    image: petImage('ninja_cat_1798109103951.jpg'),
     accentHex: '#2C4D75',
   },
 ];
